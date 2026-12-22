@@ -1,21 +1,23 @@
-/** Everything here comes from the resume or from the projects' source code. */
+/** Everything here comes from Sandesh's resumes, their own account, or the projects' source code. */
 
 export interface Job {
   title: string;
   company: string;
-  from: string;
-  to: string;
+  dates: string;
+  /** The years, for the step itself. */
+  short: string;
   summary: string;
   points: string[];
   tech: string[];
 }
 
+/** Latest first. */
 export const JOBS: Job[] = [
   {
     title: "Software Engineer",
     company: "Beavercreek Marketing",
-    from: "May 2026",
-    to: "Present",
+    dates: "May 2026 to present",
+    short: "2026 to now",
     summary: "Shipping full-stack features for a social media management platform with 500+ active users.",
     points: [
       "Developed REST and GraphQL APIs that automate post scheduling, cutting the time spent on manual account management by 40%.",
@@ -27,8 +29,8 @@ export const JOBS: Job[] = [
   {
     title: "Senior Software Engineer Intern",
     company: "Beavercreek Marketing",
-    from: "May 2025",
-    to: "April 2026",
+    dates: "May 2025 to April 2026",
+    short: "2025 to 2026",
     summary: "Built dashboards and interface components, and mentored other interns.",
     points: [
       "Mentored 5 interns through code review and pull request feedback, reducing defects by 15%.",
@@ -40,14 +42,58 @@ export const JOBS: Job[] = [
   {
     title: "Software Development Intern",
     company: "Cattle Kettle",
-    from: "Aug 2024",
-    to: "May 2025",
+    dates: "August 2024 to May 2025",
+    short: "2024 to 2025",
     summary: "Web and mobile apps that show ranchers live data from their cattle water sources.",
     points: [
       "Integrated APIs for redesigned hardware, keeping data collection reliable and increasing data accuracy by 30%.",
       "Developed and maintained the web and mobile applications ranchers use for remote monitoring.",
     ],
     tech: ["Web and mobile", "API integration", "Real-time data"],
+  },
+  {
+    title: "IT Assistant",
+    company: "University of Nebraska",
+    dates: "Started August 2023",
+    short: "From 2023",
+    summary: "Kept computers, software and networks running for faculty and staff.",
+    points: [
+      "Set up and deployed over 100 computers with JAMF Pro and PXE boot.",
+      "Diagnosed and fixed software, hardware and network problems, reducing downtime.",
+      "Handled support requests through a ticketing system, with a 95% user satisfaction rate.",
+    ],
+    tech: ["JAMF Pro", "PXE boot", "Ticketing systems"],
+  },
+  {
+    title: "Teaching Assistant",
+    company: "University of Nebraska-Lincoln",
+    dates: "August to December 2023",
+    short: "2023",
+    summary: "Helped over 50 students make sense of pre-calculus.",
+    points: ["Led discussions and detailed review sessions of complex pre-calculus concepts."],
+    tech: [],
+  },
+  {
+    title: "Research Assistant",
+    company: "Nebraska Center for Research on Children, Youth, Families and Schools",
+    dates: "May to August 2023",
+    short: "2023",
+    summary: "Worked with high school teachers to bring emerging media art into their lessons, reaching over 200 students.",
+    points: ["Helped art teams collect data, care for artifacts and keep workshops and classrooms ready for learning."],
+    tech: [],
+  },
+  {
+    title: "Selleck Dining Aide",
+    company: "UNL Dining Services",
+    dates: "August 2022 to February 2023",
+    short: "2022 to 2023",
+    summary: "Served customers and kept the dining hall running with the rest of the team.",
+    points: [
+      "Looked after customers in a friendly, professional way.",
+      "Worked with teammates to finish tasks efficiently and meet daily goals.",
+      "Took on different shifts and responsibilities as they were needed.",
+    ],
+    tech: [],
   },
 ];
 

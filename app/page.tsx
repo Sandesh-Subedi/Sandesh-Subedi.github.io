@@ -5,9 +5,9 @@ import { Challenge } from "@/components/Challenge";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icons";
 import { InvoiceDemo } from "@/components/InvoiceDemo";
+import { Ladder } from "@/components/Ladder";
 import { NameField } from "@/components/NameField";
 import { Skills } from "@/components/Skills";
-import { JOBS } from "@/lib/content";
 import { LINKS, SITE } from "@/lib/site";
 
 const person = {
@@ -220,28 +220,10 @@ export default function Home() {
 
       <section id="experience" className="wrap section" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
-        <ol className="jobs">
-          {JOBS.map((job) => (
-            <li key={job.title}>
-              <div className="job-side">
-                <p className="job-company">{job.company}</p>
-                <p className="muted">
-                  {job.from} to {job.to === "Present" ? "present" : job.to}
-                </p>
-              </div>
-              <div>
-                <h3>{job.title}</h3>
-                <p className="job-summary">{job.summary}</p>
-                <ul>
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <p className="muted small">{job.tech.join(", ")}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <p className="intro">
+          Every step from a dining hall to software that 500+ people use. Pick one to read about it.
+        </p>
+        <Ladder />
       </section>
 
       <section id="skills" className="wrap section" aria-labelledby="skills-title">
@@ -258,9 +240,10 @@ export default function Home() {
               exactly what must be true, then check that it is.
             </p>
             <p>
-              My first software job was showing ranchers live data from their cattle&apos;s water sources. Since then
-              I&apos;ve built scheduling tools and dashboards for a social media platform, launched an online store in
-              Nepal, and designed data systems of my own.
+              I worked in a dining hall, taught pre-calculus review sessions and fixed computers before my first
+              software job, showing ranchers live data from their cattle&apos;s water sources. Since then I&apos;ve built
+              scheduling tools and dashboards for a social media platform, launched an online store in Nepal, and
+              designed data systems of my own.
             </p>
             <p>
               I like problems where being roughly right isn&apos;t enough. A payment is settled or it isn&apos;t. A trade
