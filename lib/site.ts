@@ -1,10 +1,10 @@
 export const SITE = {
   url: "https://sandesh-subedi.github.io",
   name: "Sandesh Subedi",
-  role: "Full-stack product engineer",
+  role: "Software engineer",
   tagline: ["Engineer", "Creator", "Health Enthusiast", "Adrenaline Seeker"],
   description:
-    "Sandesh Subedi is a full-stack product engineer working in TypeScript, React, Node.js and C#. Try live project demos, from market data to freight tracking.",
+    "Sandesh Subedi is a software engineer working in TypeScript, React, Node.js and C#. Try live project demos, from market data to freight tracking.",
   email: "sandeshsubedi324@gmail.com",
   github: "https://github.com/Sandesh-Subedi",
   linkedin: "https://www.linkedin.com/in/ssubedi3/",

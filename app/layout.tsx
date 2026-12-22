@@ -13,7 +13,7 @@ const sans = localFont({
   display: "swap",
 });
 
-const title = `${SITE.name}, full-stack product engineer`;
+const title = `${SITE.name}, software engineer`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title,
     description: SITE.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sandesh Subedi, full-stack product engineer." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sandesh Subedi, software engineer." }],
   },
   twitter: { card: "summary_large_image" },
 };
