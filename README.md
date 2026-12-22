@@ -1,7 +1,8 @@
 # sandesh-subedi.github.io
 
-My portfolio. The home page runs a TypeScript port of the aggregation core of
-[TickVane](https://github.com/Sandesh-Subedi/TickVane), and lets you crash it.
+My portfolio. Several projects on the home page are working demos: crash a TypeScript port of
+[TickVane](https://github.com/Sandesh-Subedi/TickVane)'s aggregation core, cut the signal of a
+simulated truck, sort invoices, or use a calculator.
 
 ## Run it
 
@@ -23,6 +24,7 @@ Node 22 or newer.
 | `lib/aggregator.ts` | Event-time candle aggregation with a watermark and checkpoints. |
 | `lib/pipeline.ts` | A durable log, a store, and a worker that can be killed. |
 | `lib/settlement.ts` | The payment decision shown in the Manakamana case study. |
+| `lib/fleet.ts`, `lib/map.ts` | The freight simulation and its map of the United States. |
 | `app/work/` | One page per case study. |
 | `tests/` | Includes 400 simulated runs with crashes at random moments. |
 
@@ -35,6 +37,6 @@ The second is the old address, kept so existing links still work.
 - **Runtime dependencies are Next.js, React and one font.** Styles are plain CSS with custom
   properties, and motion uses CSS and one canvas.
 - **No trackers.** The contact form posts to getform.io, and offers email if that fails.
-- **The demo stops when it is off screen,** and doesn't autoplay for visitors who prefer reduced motion.
+- **Animated demos stop when they are off screen,** and don't autoplay for visitors who prefer reduced motion.
 
 Pushing to `main` tests, builds and publishes to the `gh-pages` branch.

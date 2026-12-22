@@ -57,8 +57,9 @@ export default function Manakamana() {
         />
       </figure>
 
-      <section className="wrap prose">
+      <section className="wrap section split">
         <h2>The problem</h2>
+        <div className="body">
         <p>
           Manakamana sells veterinary and farm supplies in Nepal. Its customers fall into two groups. Farmers and pet
           owners buy at the counter, by phone or on WhatsApp. Wholesale partners order in bulk at different prices, and
@@ -69,9 +70,10 @@ export default function Manakamana() {
           keeps ordering for approved partners. Partners apply with their business tax number, and an admin reviews each
           application before wholesale prices open up.
         </p>
+        </div>
       </section>
 
-      <section className="panel">
+      <section className="tint">
         <div className="wrap section">
           <h2>Try to cheat the checkout</h2>
           <p className="intro">
@@ -79,7 +81,7 @@ export default function Manakamana() {
             can be made to say anything, so the store asks the payment gateway directly.
           </p>
           <PaymentLab />
-          <p className="fine">
+          <p className="muted small">
             This runs a simplified copy of the store&apos;s settlement logic in your browser. No payment service is
             contacted.
           </p>
@@ -87,7 +89,7 @@ export default function Manakamana() {
       </section>
 
       <section className="wrap section">
-        <h2>Decisions that shaped it</h2>
+        <h2>Key decisions</h2>
         <div className="principles">
           <article>
             <h3>The cart holds no prices</h3>

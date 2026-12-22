@@ -29,7 +29,7 @@ export const JOBS: Job[] = [
     company: "Beavercreek Marketing",
     from: "May 2025",
     to: "April 2026",
-    summary: "Moved from writing features to also raising the standard of everyone else's.",
+    summary: "Built dashboards and interface components, and mentored other interns.",
     points: [
       "Mentored 5 interns through code review and pull request feedback, reducing defects by 15%.",
       "Built responsive, cross-browser dashboards on top of REST APIs.",
@@ -66,70 +66,83 @@ export interface SkillGroup {
 }
 
 const TV = { where: "TickVane", href: "/work/tickvane/" };
+const LP = { where: "LoadPulse", href: "/work/loadpulse/" };
 const MV = { where: "Manakamana Vet Center", href: "/work/manakamana-vet-center/" };
 const BC = { where: "Beavercreek Marketing", href: "#experience" };
-const FM = { where: "FarMarT, university project", href: "#earlier" };
-const CAP = { where: "Farmart, team capstone", href: "#earlier" };
+const FM = { where: "FarMarT", href: "#more-projects" };
+const CAP = { where: "Farmart capstone", href: "#more-projects" };
 
 export const SKILLS: SkillGroup[] = [
   {
-    name: "Languages",
+    name: "Programming languages",
     skills: [
-      { name: "TypeScript", ...BC, used: "Daily work: product features and APIs. Also this site, and the whole Manakamana store." },
+      { name: "TypeScript", ...BC, used: "Daily work on product features and APIs. Also the Manakamana store and this site." },
       { name: "C#", ...TV, used: "Three services: ingestion, aggregation and the gateway." },
       { name: "SQL", ...TV, used: "Hypertables, continuous aggregates and idempotent upserts." },
-      { name: "Java", ...FM, used: "An invoicing system with its own sorted linked list, loaded from MySQL through JDBC." },
-      { name: "HTML/CSS", where: "This site", used: "Every layout here is hand-written CSS, with no component library.", href: "#top" },
+      { name: "PHP", ...LP, used: "The full tracking backend, organised around a small domain layer." },
+      { name: "Java", ...FM, used: "An invoicing system with its own sorted linked list. Also a desktop calculator." },
     ],
-    also: ["JavaScript", "Python", "C", "PHP"],
+    also: ["JavaScript", "Python", "C"],
   },
   {
-    name: "Frontend",
+    name: "Frontend development",
     skills: [
-      { name: "React", ...BC, used: "Production features for desktop and mobile. Also the TickVane dashboard." },
+      { name: "React", ...BC, used: "Production features for desktop and mobile. Also the TickVane and LoadPulse dashboards." },
       { name: "Next.js", ...MV, used: "Storefront, wholesale portal and admin pages, rendered on Cloudflare Workers." },
       { name: "Bootstrap 5", ...BC, used: "Responsive, cross-browser dashboards during the internship." },
+      { name: "HTML/CSS", where: "This site", used: "Every layout here is hand-written CSS, with no component library.", href: "#home" },
       { name: "Razor Pages", ...CAP, used: "The cart page of an ASP.NET grocery store built by a team." },
     ],
     also: ["Angular", "React Router"],
   },
   {
-    name: "Backend",
+    name: "Backend development",
     skills: [
       { name: "Node.js", ...BC, used: "APIs that automate post scheduling." },
       { name: "GraphQL", ...BC, used: "Used with REST for the scheduling workflows." },
       { name: ".NET", ...TV, used: ".NET 10 services with health checks, telemetry and rate limits." },
-      { name: "Kafka", ...TV, used: "Trades are keyed by symbol, so one consumer owns each symbol and needs no locks." },
-      { name: "SignalR", ...TV, used: "Pushes candles and coalesced trades to the browser over WebSockets." },
+      { name: "Laravel", ...LP, used: "Queue workers, scheduled sweeps and domain events for live truck tracking." },
+      { name: "SignalR", ...TV, used: "Pushes candles and live prices to the browser over WebSockets." },
       { name: "ASP.NET MVC", ...CAP, used: "Controllers and views for a team grocery store." },
     ],
-    also: ["REST APIs", "tRPC", "Laravel"],
+    also: ["REST APIs", "tRPC"],
   },
   {
-    name: "Data",
+    name: "Databases",
     skills: [
       { name: "TimescaleDB", ...TV, used: "One-minute candles in a hypertable, with longer timeframes derived inside the database." },
+      { name: "MySQL", ...LP, used: "Append-only location history with a unique index that rejects duplicates." },
+      { name: "Redis", ...LP, used: "Holds each truck's latest position, and the queue in front of the workers." },
       { name: "Cloudflare D1", ...MV, used: "The store's only datastore, queried through Drizzle ORM." },
-      { name: "MySQL", ...FM, used: "Schema, reporting queries and persistence for invoices." },
     ],
-    also: ["PostgreSQL", "SQL Server", "Redis", "Supabase"],
+    also: ["PostgreSQL", "SQL Server", "Supabase"],
   },
   {
-    name: "Cloud and tools",
+    name: "Cloud and DevOps",
     skills: [
-      { name: "Docker", ...TV, used: "One command starts Kafka, the database and every service." },
+      { name: "Docker", ...TV, used: "One command starts Kafka, the database and every service. LoadPulse works the same way." },
       { name: "GitHub Actions", ...TV, used: "Builds, tests and security scans on every change. It deploys this site too." },
       { name: "AWS", ...TV, used: "Infrastructure written in Terraform: EKS, MSK, Cognito and CloudFront." },
       { name: "Cloudflare Workers", ...MV, used: "Runs the entire store, including its AI chat assistant." },
     ],
-    also: ["Git", "Azure DevOps", "Stripe", "Figma"],
+    also: ["Azure DevOps"],
   },
   {
-    name: "AI",
+    name: "Software engineering",
     skills: [
-      { name: "Workers AI", ...MV, used: "A bilingual shop assistant with usage caps, moderation and a fallback when the model is unavailable." },
+      { name: "Event-driven systems", ...TV, used: "Kafka topics keyed by symbol, so one consumer owns each symbol and needs no locks." },
+      { name: "Automated testing", ...BC, used: "Unit and integration tests across critical features." },
+      { name: "Code review", ...BC, used: "Mentored 5 interns through reviews and pull request feedback." },
+      { name: "Decision records", ...TV, used: "Short documents that capture the options, the choice and its cost." },
+    ],
+    also: ["SOLID principles"],
+  },
+  {
+    name: "AI and development tools",
+    skills: [
+      { name: "Workers AI", ...MV, used: "A bilingual shop assistant with usage caps, moderation and a fallback when the model is down." },
       { name: "AI coding tools", ...BC, used: "Part of the daily routine for writing, testing and debugging code." },
     ],
-    also: ["OpenAI API"],
+    also: ["OpenAI API", "Git", "Stripe", "Figma"],
   },
 ];
