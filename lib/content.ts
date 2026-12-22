@@ -54,8 +54,8 @@ export const JOBS: Job[] = [
   {
     title: "IT Assistant",
     company: "University of Nebraska",
-    dates: "Started August 2023",
-    short: "From 2023",
+    dates: "August 2023 to April 2026",
+    short: "2023 to 2026",
     summary: "Kept computers, software and networks running for faculty and staff.",
     points: [
       "Set up and deployed over 100 computers with JAMF Pro and PXE boot.",
