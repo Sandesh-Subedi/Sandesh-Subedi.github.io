@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CalculatorDemo } from "@/components/CalculatorDemo";
 import { ContactForm } from "@/components/ContactForm";
-import { CrashDemo } from "@/components/CrashDemo";
-import { FleetDemo } from "@/components/FleetDemo";
+import { CrashProof } from "@/components/CrashProof";
 import { Icon } from "@/components/Icons";
 import { InvoiceDemo } from "@/components/InvoiceDemo";
+import { SignalGap } from "@/components/SignalGap";
 import { Skills } from "@/components/Skills";
+import { Stage } from "@/components/Stage";
 import { JOBS } from "@/lib/content";
 import { LINKS, SITE } from "@/lib/site";
 
@@ -39,9 +40,11 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
 
       <section id="home" className="hero wrap">
-        <div>
+        <div className="hero-text">
           <h1>Sandesh Subedi</h1>
           <p className="hero-line">Full-stack product engineer. I build reliable software, from the database to the screen.</p>
+        </div>
+        <div className="hero-side">
           <div className="actions">
             <a className="button button-solid" href="#projects">
               Explore my work
@@ -68,18 +71,38 @@ export default function Home() {
             </li>
           </ul>
         </div>
-        <img
-          src="/portrait-960.webp"
-          srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w"
-          sizes="(min-width: 1000px) 440px, (min-width: 720px) 40vw, 92vw"
-          alt="Sandesh Subedi outdoors in autumn light, wearing glasses and a grey checked blazer."
-          width={960}
-          height={1200}
-          fetchPriority="high"
-        />
+        <Stage />
       </section>
 
-      <section className="wrap" aria-label="At a glance">
+      <section id="about" className="wrap section" aria-labelledby="about-title">
+        <div className="about">
+          <img
+            src="/portrait-960.webp"
+            srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w"
+            sizes="(min-width: 1240px) 450px, (min-width: 720px) 40vw, 92vw"
+            alt="Sandesh Subedi outdoors in autumn light, wearing glasses and a grey checked blazer."
+            width={960}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="body">
+            <h2 id="about-title">About</h2>
+            <p className="lead">
+              I studied computer science with a minor in mathematics, and I still work the way the math taught me: say
+              exactly what must be true, then check that it is.
+            </p>
+            <p>
+              My first software job was showing ranchers live data from their cattle&apos;s water sources. Since then
+              I&apos;ve built scheduling tools and dashboards for a social media platform, launched an online store in
+              Nepal, and designed data systems of my own.
+            </p>
+            <p>
+              I like problems where being roughly right isn&apos;t enough. A payment is settled or it isn&apos;t. A trade
+              is counted once. Next, I want to go deeper into event-driven systems and AI features that know their limits.
+            </p>
+          </div>
+        </div>
         <dl className="facts-strip">
           {FACTS.map(([value, label]) => (
             <div key={label}>
@@ -90,29 +113,10 @@ export default function Home() {
         </dl>
       </section>
 
-      <section id="about" className="wrap section split" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div className="body">
-          <p className="lead">
-            I studied computer science with a minor in mathematics, and I still work the way the math taught me: say
-            exactly what must be true, then check that it is.
-          </p>
-          <p>
-            My first software job was showing ranchers live data from their cattle&apos;s water sources. Since then
-            I&apos;ve built scheduling tools and dashboards for a social media platform, launched an online store in Nepal,
-            and designed data systems of my own.
-          </p>
-          <p>
-            I like problems where being roughly right isn&apos;t enough. A payment is settled or it isn&apos;t. A trade is
-            counted once. Next, I want to go deeper into event-driven systems and AI features that know their limits.
-          </p>
-        </div>
-      </section>
-
       <section id="skills" className="tint" aria-labelledby="skills-title">
         <div className="wrap section">
           <h2 id="skills-title">Technical expertise</h2>
-          <p className="intro">Choose a skill to see where I used it.</p>
+          <p className="intro">Pick a job or project to light up what went into it, or pick any skill to see how I used it.</p>
           <Skills />
         </div>
       </section>
@@ -145,70 +149,69 @@ export default function Home() {
 
       <section id="projects" className="tint" aria-labelledby="projects-title">
         <div className="wrap section">
-          <h2 id="projects-title">Projects you can try</h2>
-          <p className="intro">These demos run in your browser. Press the buttons and try to break them.</p>
+          <h2 id="projects-title">Featured projects</h2>
 
-          <article className="project">
-            <header>
-              <div>
-                <h3>TickVane</h3>
-                <p>
-                  Real-time market data. It turns a stream of stock trades into price candles, and gets the same answer even
-                  if it crashes halfway.
-                </p>
-              </div>
+          <article className="feature">
+            <div className="feature-visual">
+              <CrashProof />
+            </div>
+            <div className="feature-text">
+              <h3>TickVane</h3>
+              <p className="feature-line">Real-time market data that gives the same answer after a crash.</p>
+              <p>
+                Trades arrive late and out of order, and processes die. TickVane keeps every trade in a log and saves its
+                place together with its results, so a new process can pick up exactly where the last one was safe.
+              </p>
+              <p className="muted small">C#, .NET 10, Kafka, TimescaleDB, SignalR, React, TypeScript, Docker</p>
               <Link className="more" href="/work/tickvane/">
                 TickVane case study
               </Link>
-            </header>
-            <CrashDemo />
-            <p className="muted small project-tech">C#, .NET 10, Kafka, TimescaleDB, SignalR, React, TypeScript, Docker</p>
+            </div>
           </article>
 
-          <article className="project">
-            <header>
-              <div>
-                <h3>LoadPulse</h3>
-                <p>
-                  Live freight tracking. It answers &ldquo;Where is my truck?&rdquo; even when the truck loses signal, sends
-                  old data late, or reports a place it can&apos;t be.
-                </p>
-              </div>
+          <article className="feature feature-flip">
+            <div className="feature-visual">
+              <SignalGap />
+            </div>
+            <div className="feature-text">
+              <h3>LoadPulse</h3>
+              <p className="feature-line">Freight tracking that stays honest when a truck goes silent.</p>
+              <p>
+                Phones lose signal, then send hours of positions at once. LoadPulse fills in the history without moving the
+                truck backwards, and raises an alert when a position can&apos;t be real.
+              </p>
+              <p className="muted small">PHP, Laravel, MySQL, Redis, React, TypeScript, Docker</p>
               <Link className="more" href="/work/loadpulse/">
                 LoadPulse case study
               </Link>
-            </header>
-            <FleetDemo />
-            <p className="muted small project-tech">
-              PHP, Laravel, MySQL, Redis, React, TypeScript, Docker. The demo simulates LoadPulse&apos;s behavior with sped-up
-              time.
-            </p>
+            </div>
           </article>
 
-          <article className="project">
-            <header>
-              <div>
-                <h3>Manakamana Vet Center</h3>
-                <p>
-                  A live online store for a veterinary and farm supplier in Nepal, with a wholesale portal, two local payment
-                  gateways and a shop assistant in English and Nepali.
-                </p>
-              </div>
+          <article className="feature">
+            <div className="feature-visual">
+              <a href={LINKS.manakamana}>
+                <img
+                  src="/manakamana-home.webp"
+                  alt="Visit the Manakamana Vet Center store. Its home page shows a cow and the words: Everything your farm and animals need, under one trusted roof."
+                  width={1440}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
+            <div className="feature-text">
+              <h3>Manakamana Vet Center</h3>
+              <p className="feature-line">A live online store for a veterinary and farm supplier in Nepal.</p>
+              <p>
+                It has a wholesale portal with its own prices, two local payment gateways, and a shop assistant that answers
+                in English and Nepali. I built it alone, from the database to deployment.
+              </p>
+              <p className="muted small">Next.js, TypeScript, Cloudflare Workers, D1, Drizzle ORM, Bootstrap 5</p>
               <Link className="more" href="/work/manakamana-vet-center/">
                 Manakamana case study
               </Link>
-            </header>
-            <a className="shot" href={LINKS.manakamana}>
-              <img
-                src="/manakamana-home.webp"
-                alt="Visit the Manakamana Vet Center store. Its home page shows a cow and the words: Everything your farm and animals need, under one trusted roof."
-                width={1440}
-                height={900}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <p className="muted small project-tech">Next.js, TypeScript, Cloudflare Workers, D1, Drizzle ORM, Bootstrap 5</p>
+            </div>
           </article>
 
           <h3 id="more-projects" className="more-title">
@@ -275,7 +278,7 @@ export default function Home() {
               <ul className="repo-list">
                 <li>
                   <a href={SITE.source}>This website</a>
-                  <span>Next.js and TypeScript, with tests for every demo above. It replaced my first React portfolio.</span>
+                  <span>Next.js and TypeScript, with tests for the logic behind each demo. It replaced my first React portfolio.</span>
                 </li>
                 <li>
                   <a href={LINKS.actionsRepo}>GitHub Actions lab</a>

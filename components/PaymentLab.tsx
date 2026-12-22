@@ -26,15 +26,19 @@ const VERDICT = {
   failed: "Order stays unpaid",
 } as const;
 
-export function PaymentLab() {
-  const [index, setIndex] = useState(1);
+export function PaymentLab({ start = 1, onHeld }: { start?: number; onHeld?: () => void }) {
+  const [index, setIndex] = useState(start);
   const { attempt } = SCENARIOS[index]!;
   const { outcome, steps } = settle(attempt);
+  const choose = (i: number) => {
+    setIndex(i);
+    if (settle(SCENARIOS[i]!.attempt).outcome === "failed") onHeld?.();
+  };
   return (
     <div className="lab">
       <div className="lab-choices" role="group" aria-label="Choose what the customer does">
         {SCENARIOS.map((s, i) => (
-          <button type="button" key={s.label} className="choice" aria-pressed={i === index} onClick={() => setIndex(i)}>
+          <button type="button" key={s.label} className="choice" aria-pressed={i === index} onClick={() => choose(i)}>
             {s.label}
           </button>
         ))}

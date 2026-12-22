@@ -23,7 +23,7 @@ function describe(truck: Truck): string {
   return `${Math.round((truck.known / truck.lane.miles) * 100)}% of the way`;
 }
 
-export function FleetDemo() {
+export function FleetDemo({ onHeld }: { onHeld?: () => void }) {
   const [fleet, setFleet] = useState(createFleet);
   const [unit, setUnit] = useState("Unit 102");
   const [playing, setPlaying] = useState(true);
@@ -50,6 +50,10 @@ export function FleetDemo() {
   }, [playing]);
 
   const latest = fleet.events[0];
+  const held = fleet.events.some((e) => e.kind === "recovered" || e.kind === "flagged");
+  useEffect(() => {
+    if (held) onHeld?.();
+  }, [held, onHeld]);
   const canAct = selected.status !== "arrived";
 
   return (

@@ -25,6 +25,7 @@ Node 22 or newer.
 | `lib/pipeline.ts` | A durable log, a store, and a worker that can be killed. |
 | `lib/settlement.ts` | The payment decision shown in the Manakamana case study. |
 | `lib/fleet.ts`, `lib/map.ts` | The freight simulation and its map of the United States. |
+| `components/Stage.tsx` | The three systems visitors can try to break. |
 | `app/work/` | One page per case study. |
 | `tests/` | Includes 400 simulated runs with crashes at random moments. |
 
