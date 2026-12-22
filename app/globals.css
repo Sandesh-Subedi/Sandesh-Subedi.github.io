@@ -692,36 +692,53 @@ button {
   line-height: 1.5;
 }
 
-/* Experience */
-.jobs {
-  margin-top: 40px;
+/* Experience: a ladder on small screens, a staircase on wide ones */
+.ladder {
+  position: relative;
+  margin-top: 36px;
 }
-.jobs > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 14px clamp(32px, 5vw, 72px);
-  padding-block: 40px;
-  border-top: 1px solid var(--line);
+.climber {
+  display: none;
 }
-.jobs > li:last-child {
-  padding-bottom: 0;
+.ladder h3 {
+  font-size: inherit;
+  letter-spacing: 0;
 }
-.job-side {
-  position: sticky;
-  top: calc(var(--bar) + 32px);
-  align-self: start;
-}
-.job-company {
-  font-size: 19px;
+.ladder button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  border: 0;
+  background: none;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: left;
+}
+.ladder button span {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.job-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.job-company {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.4;
 }
 .job-summary {
-  margin-top: 10px;
   font-size: 19px;
   line-height: 1.5;
 }
-.jobs ul {
+.job ul {
   display: grid;
   gap: 8px;
   max-width: 68ch;
@@ -729,8 +746,153 @@ button {
   padding-left: 20px;
   list-style: disc;
 }
-.jobs ul li::marker {
+.job li::marker {
   color: var(--accent);
+}
+.ladder-all {
+  margin-top: 28px;
+}
+@media (max-width: 999px) {
+  /* Two rails, with a rung beside each job */
+  .ladder {
+    padding-left: 58px;
+  }
+  .ladder::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 36px;
+    border: solid var(--control);
+    border-width: 0 4px;
+    border-radius: 3px;
+  }
+  .ladder ol > li {
+    position: relative;
+    padding-block: 6px;
+  }
+  .ladder ol > li::before {
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: -54px;
+    width: 28px;
+    height: 4px;
+    background: var(--control);
+  }
+  .ladder ol > li:has([aria-expanded="true"])::before {
+    background: var(--accent);
+  }
+  .ladder button {
+    min-height: 64px;
+    justify-content: center;
+    padding: 8px 0;
+  }
+  .ladder button[aria-expanded="true"] {
+    color: var(--accent);
+  }
+  .job {
+    display: grid;
+    gap: 12px;
+    padding-block: 4px 20px;
+  }
+  .job-title {
+    display: none;
+  }
+  .job-company {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1000px) {
+  .ladder {
+    --rise: 46px;
+    --base: 116px;
+    --person: 58px;
+    --gap-x: 6px;
+    --top: calc(var(--base) + var(--rise) * (var(--steps) - 1));
+    padding-top: calc(var(--person) + 14px);
+  }
+  .ladder ol {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    grid-template-rows: var(--top);
+    column-gap: var(--gap-x);
+    align-items: end;
+  }
+  .ladder ol > li {
+    display: contents;
+  }
+  .ladder h3 {
+    grid-row: 1;
+    grid-column: calc(var(--step) + 1);
+    height: calc(var(--base) + var(--rise) * var(--step));
+  }
+  .ladder button {
+    height: 100%;
+    padding: 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px 14px 0 0;
+    background: var(--card);
+    font-size: 16px;
+    transition: background-color 0.25s, border-color 0.25s;
+    hyphens: manual;
+  }
+  .ladder button span {
+    font-size: 14px;
+  }
+  .ladder button:hover {
+    border-color: var(--accent);
+  }
+  .ladder [data-reached] button {
+    border-color: color-mix(in oklab, var(--accent), var(--line) 50%);
+    background: var(--accent-soft);
+  }
+  .ladder [data-reached] button span {
+    color: var(--ink);
+  }
+  .ladder button[aria-expanded="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .ladder button[aria-expanded="true"] span {
+    color: var(--on-accent);
+  }
+  .climber {
+    --column: calc((100% + var(--gap-x)) / var(--steps));
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: calc(var(--column) * var(--at) + (var(--column) - var(--gap-x)) / 2);
+    display: block;
+    height: var(--person);
+    margin-top: calc(6px + var(--rise) * (var(--steps) - 1 - var(--at)));
+    fill: var(--ink);
+    transform: translateX(-50%);
+    transition: left 0.28s ease-in-out, margin-top 0.28s cubic-bezier(0.2, 1.7, 0.5, 1);
+  }
+  .job {
+    grid-row: calc(var(--steps) - var(--step) + 1);
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 14px clamp(32px, 4vw, 64px);
+    align-self: start;
+    min-height: 252px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    background: var(--card);
+  }
+}
+@media (min-width: 1000px) and (max-width: 1320px) {
+  .ladder button {
+    padding-inline: 9px;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+}
+.ladder .job[hidden] {
+  display: none;
 }
 
 /* Work */
@@ -1687,7 +1849,6 @@ button {
 /* Phone */
 @media (max-width: 720px) {
   .split,
-  .jobs > li,
   .shelf > li,
   .principles,
   .contact,
@@ -1713,9 +1874,6 @@ button {
   .figure {
     margin-inline: calc(8px - var(--pad));
     border-radius: 22px;
-  }
-  .job-side {
-    position: static;
   }
   .skill-group h3 {
     padding-top: 0;
