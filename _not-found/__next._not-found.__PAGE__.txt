@@ -1,0 +1,41 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/19duykuncd19g.js"
+3:I[22016,["$2"],""]
+4:I[62474,["$2"],"ThemeToggle"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+:HL["/_next/static/chunks/42yx6tvho6899.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"wrap case-head","children":[["$","h1",null,{"children":"Nothing here"}],["$","p",null,{"className":"hero-line","children":"This page doesn't exist, or it moved when the site was rebuilt."}],["$","p",null,{"children":["$","$L3",null,{"className":"button button-solid","href":"/","children":"Go to the home page"}]}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/42yx6tvho6899.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/19duykuncd19g.js","async":true}]],["$","html",null,{"lang":"en","className":"zfmwHG_variable","data-theme":"dark","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem(\"theme\")===\"light\")document.documentElement.dataset.theme=\"light\"}catch(e){}"}}]}],["$","body",null,{"id":"top","children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","children":["$","div",null,{"className":"wrap","children":[["$","$L3",null,{"href":"/","className":"mark","aria-label":"Sandesh Subedi, home","children":[["$","svg",null,{"viewBox":"0 0 20 28","width":"17","height":"24","aria-hidden":"true","children":[["$","path",null,{"d":"M9 0h2v6H9zM9 22h2v6H9z","fill":"currentColor"}],["$","rect",null,{"x":"2","y":"6","width":"16","height":"16","fill":"var(--gold)"}]]}],["$","span",null,{"children":"Sandesh Subedi"}]]}],["$","nav",null,{"aria-label":"Main","children":["$","ul",null,{"children":[["$","li","/#work",{"children":["$","$L3",null,{"href":"/#work","children":"Work"}]}],["$","li","/#experience",{"children":["$","$L3",null,{"href":"/#experience","children":"Experience"}]}],["$","li","/#skills",{"children":["$","$L3",null,{"href":"/#skills","children":"Skills"}]}],["$","li","/#about",{"children":["$","$L3",null,{"href":"/#about","children":"About"}]}],["$","li","/#contact",{"children":["$","$L3",null,{"href":"/#contact","children":"Contact"}]}]]}]}],["$","$L4",null,{}]]}]}],["$","main",null,{"id":"main","tabIndex":-1,"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"wrap case-head","children":[["$","h1",null,{"children":"Nothing here"}],["$","p",null,{"className":"hero-line","children":"This page doesn't exist, or it moved when the site was rebuilt."}],["$","p",null,{"children":["$","$L3",null,{"className":"button button-solid","href":"/","children":"Go to the home page"}]}]]}],[]]}]}],["$","footer",null,{"className":"site-footer","children":["$","div",null,{"className":"wrap","children":[["$","p",null,{"children":["Designed and built by ","Sandesh Subedi",". No trackers, no cookies. ",["$","a",null,{"href":"https://github.com/Sandesh-Subedi/Sandesh-Subedi.github.io","children":"Read the source"}],"."]}],["$","ul",null,{"children":[["$","li",null,{"children":["$","a",null,{"href":"https://github.com/Sandesh-Subedi","children":"GitHub"}]}],["$","li",null,{"children":["$","a",null,{"href":"https://www.linkedin.com/in/ssubedi3/","children":"LinkedIn"}]}],["$","li",null,{"children":["$","a",null,{"href":"mailto:sandeshsubedi324@gmail.com","children":"Email"}]}],["$","li",null,{"children":["$","a",null,{"href":"/Sandesh_Subedi_Resume.pdf","download":true,"children":"Resume"}]}]]}]]}]}]]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a2a30"}],["$","meta","3",{"name":"color-scheme","content":"dark light"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Sandesh Subedi, full-stack product engineer"}],["$","meta","1",{"name":"description","content":"Sandesh Subedi is a full-stack product engineer working in TypeScript, React, Node.js and C#. See TickVane, a crash-safe market data platform, and other work."}],["$","link","2",{"rel":"author","href":"https://sandesh-subedi.github.io"}],["$","meta","3",{"name":"author","content":"Sandesh Subedi"}],["$","link","4",{"rel":"canonical","href":"https://sandesh-subedi.github.io/"}],["$","meta","5",{"property":"og:title","content":"Sandesh Subedi, full-stack product engineer"}],["$","meta","6",{"property":"og:description","content":"Sandesh Subedi is a full-stack product engineer working in TypeScript, React, Node.js and C#. See TickVane, a crash-safe market data platform, and other work."}],["$","meta","7",{"property":"og:url","content":"https://sandesh-subedi.github.io/"}],["$","meta","8",{"property":"og:site_name","content":"Sandesh Subedi"}],["$","meta","9",{"property":"og:image","content":"https://sandesh-subedi.github.io/og.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],"$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20"]}]}],null]}],"$L21"]}],"p":"$@22","v":null,"s":"$8"}},"u":"$@23","b":"81cksF8_bnIaf7MW-Rs8i"}
+24:I[27201,["$2"],"IconMark"]
+f:null
+15:["$","meta","11",{"property":"og:image:height","content":"630"}]
+16:["$","meta","12",{"property":"og:image:alt","content":"Sandesh Subedi. I build software that stays correct when things break."}]
+17:["$","meta","13",{"property":"og:type","content":"website"}]
+18:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
+19:["$","meta","15",{"name":"twitter:title","content":"Sandesh Subedi, full-stack product engineer"}]
+1a:["$","meta","16",{"name":"twitter:description","content":"Sandesh Subedi is a full-stack product engineer working in TypeScript, React, Node.js and C#. See TickVane, a crash-safe market data platform, and other work."}]
+1b:["$","meta","17",{"name":"twitter:image","content":"https://sandesh-subedi.github.io/og.png"}]
+1c:["$","meta","18",{"name":"twitter:image:alt","content":"Sandesh Subedi. I build software that stays correct when things break."}]
+1d:["$","meta","19",{"name":"twitter:image:width","content":"1200"}]
+1e:["$","meta","20",{"name":"twitter:image:height","content":"630"}]
+1f:["$","link","21",{"rel":"icon","href":"/icon.svg?icon.0xfnfas7aezt8.svg","sizes":"any","type":"image/svg+xml"}]
+20:["$","$L24","22",{}]
+21:["$","meta",null,{"name":"next-size-adjust","content":""}]
+8:300
+23:true
+8:C
+a:"$undefined"
+7:"$undefined"
+22:"$undefined"
+10:"$undefined"
