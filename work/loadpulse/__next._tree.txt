@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/43py0u_cs806l.css","style"]
+:HL["/_next/static/media/inter_latin_opsz_normal-s.p.34fk6-9m1aguk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"loadpulse","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"work","h":96,"c":"$Q2"}]]
+0:{"b":"WPsUwZWP7gPeScKgYcUba","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
