@@ -1,8 +1,8 @@
 # sandesh-subedi.github.io
 
-My portfolio. Several projects on the home page are working demos: crash a TypeScript port of
-[TickVane](https://github.com/Sandesh-Subedi/TickVane)'s aggregation core, cut the signal of a
-simulated truck, sort invoices, or use a calculator.
+My portfolio. The name on the home page breaks into dots and rebuilds itself, and the main projects
+are working demos: crash a TypeScript port of [TickVane](https://github.com/Sandesh-Subedi/TickVane)'s
+aggregation core, cut the signal of a simulated truck, or try to fake a payment.
 
 ## Run it
 
@@ -25,6 +25,8 @@ Node 22 or newer.
 | `lib/pipeline.ts` | A durable log, a store, and a worker that can be killed. |
 | `lib/settlement.ts` | The payment decision shown in the Manakamana case study. |
 | `lib/fleet.ts`, `lib/map.ts` | The freight simulation and its map of the United States. |
+| `lib/letters.ts` | The dots that spell the name, and how they find their way back. |
+| `components/Challenge.tsx` | The three systems visitors can try to break. |
 | `app/work/` | One page per case study. |
 | `tests/` | Includes 400 simulated runs with crashes at random moments. |
 

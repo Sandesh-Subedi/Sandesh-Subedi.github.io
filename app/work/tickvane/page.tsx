@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CrashPoints } from "@/components/CrashPoints";
 import { CrashDemo } from "@/components/CrashDemo";
+import { CrashProof } from "@/components/CrashProof";
 import { Flow } from "@/components/Flow";
 import { LINKS } from "@/lib/site";
 
@@ -74,6 +75,9 @@ export default function TickVane() {
           </p>
           <div className="project">
             <CrashDemo />
+          </div>
+          <div className="figure">
+            <CrashProof />
           </div>
         </div>
       </section>

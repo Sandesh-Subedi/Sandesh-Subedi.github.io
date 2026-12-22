@@ -6,10 +6,10 @@ import { Header } from "@/components/Header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const inter = localFont({
-  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2",
-  variable: "--font-inter",
-  weight: "100 900",
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2",
+  variable: "--font-sans",
+  weight: "400 700",
   display: "swap",
 });
 
@@ -33,15 +33,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light dark",
+  themeColor: "#0b0c0f",
+  colorScheme: "dark light",
 };
 
-const applyTheme = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+const applyTheme = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={sans.variable} data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
       </head>

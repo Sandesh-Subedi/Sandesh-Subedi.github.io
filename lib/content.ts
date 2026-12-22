@@ -56,6 +56,8 @@ export interface Skill {
   /** Where it was used, and for what. */
   where: string;
   used: string;
+  /** Other jobs or projects from PLACES that used it too. */
+  alsoIn?: string[];
   href?: string;
 }
 
@@ -72,13 +74,22 @@ const BC = { where: "Beavercreek Marketing", href: "#experience" };
 const FM = { where: "FarMarT", href: "#more-projects" };
 const CAP = { where: "Farmart capstone", href: "#more-projects" };
 
+/** Jobs and projects that can light up the skills list. */
+export const PLACES = [
+  { ...BC, name: BC.where, about: "A social media platform with 500+ active users.", link: "See the job" },
+  { ...TV, name: TV.where, about: "Market data that survives a crash.", link: "Read the case study" },
+  { ...LP, name: LP.where, about: "Freight tracking for trucks that lose signal.", link: "Read the case study" },
+  { ...MV, name: MV.where, about: "A live store for a farm supplier in Nepal.", link: "Read the case study" },
+  { ...FM, name: FM.where, about: "An invoicing system built by two people.", link: "Try the invoice list" },
+];
+
 export const SKILLS: SkillGroup[] = [
   {
     name: "Programming languages",
     skills: [
-      { name: "TypeScript", ...BC, used: "Daily work on product features and APIs. Also the Manakamana store and this site." },
+      { name: "TypeScript", ...BC, alsoIn: ["TickVane", "LoadPulse", "Manakamana Vet Center"], used: "Daily work on product features and APIs. Also the Manakamana store and this site." },
       { name: "C#", ...TV, used: "Three services: ingestion, aggregation and the gateway." },
-      { name: "SQL", ...TV, used: "Hypertables, continuous aggregates and idempotent upserts." },
+      { name: "SQL", ...TV, alsoIn: ["LoadPulse", "Manakamana Vet Center", "FarMarT"], used: "Hypertables, continuous aggregates and idempotent upserts." },
       { name: "PHP", ...LP, used: "The full tracking backend, organised around a small domain layer." },
       { name: "Java", ...FM, used: "An invoicing system with its own sorted linked list. Also a desktop calculator." },
     ],
@@ -87,9 +98,9 @@ export const SKILLS: SkillGroup[] = [
   {
     name: "Frontend development",
     skills: [
-      { name: "React", ...BC, used: "Production features for desktop and mobile. Also the TickVane and LoadPulse dashboards." },
+      { name: "React", ...BC, alsoIn: ["TickVane", "LoadPulse", "Manakamana Vet Center"], used: "Production features for desktop and mobile. Also the TickVane and LoadPulse dashboards." },
       { name: "Next.js", ...MV, used: "Storefront, wholesale portal and admin pages, rendered on Cloudflare Workers." },
-      { name: "Bootstrap 5", ...BC, used: "Responsive, cross-browser dashboards during the internship." },
+      { name: "Bootstrap 5", ...BC, alsoIn: ["Manakamana Vet Center"], used: "Responsive, cross-browser dashboards during the internship." },
       { name: "HTML/CSS", where: "This site", used: "Every layout here is hand-written CSS, with no component library.", href: "#home" },
       { name: "Razor Pages", ...CAP, used: "The cart page of an ASP.NET grocery store built by a team." },
     ],
@@ -111,7 +122,7 @@ export const SKILLS: SkillGroup[] = [
     name: "Databases",
     skills: [
       { name: "TimescaleDB", ...TV, used: "One-minute candles in a hypertable, with longer timeframes derived inside the database." },
-      { name: "MySQL", ...LP, used: "Append-only location history with a unique index that rejects duplicates." },
+      { name: "MySQL", ...LP, alsoIn: ["FarMarT"], used: "Append-only location history with a unique index that rejects duplicates." },
       { name: "Redis", ...LP, used: "Holds each truck's latest position, and the queue in front of the workers." },
       { name: "Cloudflare D1", ...MV, used: "The store's only datastore, queried through Drizzle ORM." },
     ],
@@ -120,8 +131,8 @@ export const SKILLS: SkillGroup[] = [
   {
     name: "Cloud and DevOps",
     skills: [
-      { name: "Docker", ...TV, used: "One command starts Kafka, the database and every service. LoadPulse works the same way." },
-      { name: "GitHub Actions", ...TV, used: "Builds, tests and security scans on every change. It deploys this site too." },
+      { name: "Docker", ...TV, alsoIn: ["LoadPulse"], used: "One command starts Kafka, the database and every service. LoadPulse works the same way." },
+      { name: "GitHub Actions", ...TV, alsoIn: ["LoadPulse"], used: "Builds, tests and security scans on every change. It deploys this site too." },
       { name: "AWS", ...TV, used: "Infrastructure written in Terraform: EKS, MSK, Cognito and CloudFront." },
       { name: "Cloudflare Workers", ...MV, used: "Runs the entire store, including its AI chat assistant." },
     ],
@@ -130,8 +141,8 @@ export const SKILLS: SkillGroup[] = [
   {
     name: "Software engineering",
     skills: [
-      { name: "Event-driven systems", ...TV, used: "Kafka topics keyed by symbol, so one consumer owns each symbol and needs no locks." },
-      { name: "Automated testing", ...BC, used: "Unit and integration tests across critical features." },
+      { name: "Event-driven systems", ...TV, alsoIn: ["LoadPulse"], used: "Kafka topics keyed by symbol, so one consumer owns each symbol and needs no locks." },
+      { name: "Automated testing", ...BC, alsoIn: ["TickVane", "LoadPulse"], used: "Unit and integration tests across critical features." },
       { name: "Code review", ...BC, used: "Mentored 5 interns through reviews and pull request feedback." },
       { name: "Decision records", ...TV, used: "Short documents that capture the options, the choice and its cost." },
     ],

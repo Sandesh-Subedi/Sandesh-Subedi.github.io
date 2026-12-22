@@ -7,6 +7,9 @@ export function Footer() {
         <p>© 2026 {SITE.name}</p>
         <ul>
           <li>
+            <a href="#top">Back to top</a>
+          </li>
+          <li>
             <a href={SITE.github}>GitHub</a>
           </li>
           <li>

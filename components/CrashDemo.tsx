@@ -211,7 +211,7 @@ function message(r: Readout | null): string {
   }
 }
 
-export function CrashDemo() {
+export function CrashDemo({ onHeld }: { onHeld?: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const simRef = useRef<Sim | null>(null);
   const phaseRef = useRef<Phase>("running");
@@ -319,6 +319,9 @@ export function CrashDemo() {
   };
 
   const phase = readout?.phase ?? "running";
+  useEffect(() => {
+    if (phase === "recovered") onHeld?.();
+  }, [phase, onHeld]);
   const busy = phase === "down" || phase === "replaying";
 
   return (
