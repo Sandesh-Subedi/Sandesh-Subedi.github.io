@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FleetDemo } from "@/components/FleetDemo";
 import { Flow } from "@/components/Flow";
+import { SignalGap } from "@/components/SignalGap";
 
 const description =
   "How LoadPulse tracks freight trucks through lost signal, late data and false positions, using Laravel, MySQL, Redis and React.";
@@ -88,6 +89,9 @@ export default function LoadPulse() {
       <section className="wrap section">
         <h2>The path of one ping</h2>
         <Flow label="How a position travels through LoadPulse" steps={PATH} />
+        <div className="figure">
+          <SignalGap />
+        </div>
       </section>
 
       <section className="tint">
