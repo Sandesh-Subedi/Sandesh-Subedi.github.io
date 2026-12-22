@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/19j042x0vw6s6.css","style"]
+:HL["/_next/static/chunks/3rkvz-saa3bnq.css","style"]
 :HL["/_next/static/media/instrument_sans_latin_wght_normal-s.p.3h2wr6o8p949u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"tickvane","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"work","h":96,"c":"$Q2"}]]
-0:{"b":"8CA1YyasQYKO7llGdMSa4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"yRoU1_OS2oUaTD8kysEyP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
