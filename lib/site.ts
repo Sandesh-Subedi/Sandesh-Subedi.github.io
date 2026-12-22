@@ -3,7 +3,7 @@ export const SITE = {
   name: "Sandesh Subedi",
   role: "Full-stack product engineer",
   description:
-    "Sandesh Subedi is a full-stack product engineer working in TypeScript, React, Node.js and C#. See TickVane, a crash-safe market data platform, and other work.",
+    "Sandesh Subedi is a full-stack product engineer working in TypeScript, React, Node.js and C#. Try live project demos, from market data to freight tracking.",
   email: "sandeshsubedi324@gmail.com",
   github: "https://github.com/Sandesh-Subedi",
   linkedin: "https://www.linkedin.com/in/ssubedi3/",
@@ -15,5 +15,7 @@ export const SITE = {
 export const LINKS = {
   tickvaneRepo: "https://github.com/Sandesh-Subedi/TickVane",
   farmartRepo: "https://github.com/Sandesh-Subedi/Farmart-Online-Grocery-Store",
+  calculatorRepo: "https://github.com/Sandesh-Subedi/Math-Calculator",
+  actionsRepo: "https://github.com/Sandesh-Subedi/GithubActions",
   manakamana: "https://manakamanavetcenter.com",
 } as const;

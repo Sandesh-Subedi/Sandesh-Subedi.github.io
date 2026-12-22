@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { CalculatorDemo } from "@/components/CalculatorDemo";
 import { ContactForm } from "@/components/ContactForm";
 import { CrashDemo } from "@/components/CrashDemo";
-import { PipelineDiagram } from "@/components/PipelineDiagram";
+import { FleetDemo } from "@/components/FleetDemo";
+import { Icon } from "@/components/Icons";
+import { InvoiceDemo } from "@/components/InvoiceDemo";
 import { Skills } from "@/components/Skills";
 import { JOBS } from "@/lib/content";
 import { LINKS, SITE } from "@/lib/site";
@@ -23,249 +26,376 @@ const person = {
   },
 };
 
+const FACTS = [
+  ["500+", "active users on the platform I help build"],
+  ["40%", "less time spent on manual account management"],
+  ["3.8", "GPA in computer science, graduated with Distinction"],
+  ["5", "interns mentored through code review"],
+] as const;
+
 export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
 
-      <section className="hero wrap">
-        <h1>Sandesh Subedi</h1>
-        <p className="hero-role">Full-stack product engineer</p>
-        <p className="hero-line">I build software that stays correct when things break.</p>
-        <div className="hero-side">
-          <p>
-            I ship features for a social media platform with 500+ active users. The chart below runs the core of my own
-            project, TickVane. Go ahead and crash it.
-          </p>
+      <section id="home" className="hero wrap">
+        <div>
+          <h1>Sandesh Subedi</h1>
+          <p className="hero-line">Full-stack product engineer. I build reliable software, from the database to the screen.</p>
           <div className="actions">
-            <a className="button button-solid" href="#work">
+            <a className="button button-solid" href="#projects">
               Explore my work
             </a>
             <a className="button button-quiet" href={SITE.resume} download>
               Download resume
             </a>
           </div>
-          <p className="hero-links">
-            <a href={SITE.github}>GitHub</a> <a href={SITE.linkedin}>LinkedIn</a>
+          <ul className="socials">
+            <li>
+              <a href={SITE.github}>
+                <Icon name="github" /> GitHub
+              </a>
+            </li>
+            <li>
+              <a href={SITE.linkedin}>
+                <Icon name="linkedin" /> LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`}>
+                <Icon name="mail" /> Email
+              </a>
+            </li>
+          </ul>
+        </div>
+        <img
+          src="/portrait-960.webp"
+          srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w"
+          sizes="(min-width: 1000px) 440px, (min-width: 720px) 40vw, 92vw"
+          alt="Sandesh Subedi outdoors in autumn light, wearing glasses and a grey checked blazer."
+          width={960}
+          height={1200}
+          fetchPriority="high"
+        />
+      </section>
+
+      <section className="wrap" aria-label="At a glance">
+        <dl className="facts-strip">
+          {FACTS.map(([value, label]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="about" className="wrap section split" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div className="body">
+          <p className="lead">
+            I studied computer science with a minor in mathematics, and I still work the way the math taught me: say
+            exactly what must be true, then check that it is.
+          </p>
+          <p>
+            My first software job was showing ranchers live data from their cattle&apos;s water sources. Since then
+            I&apos;ve built scheduling tools and dashboards for a social media platform, launched an online store in Nepal,
+            and designed data systems of my own.
+          </p>
+          <p>
+            I like problems where being roughly right isn&apos;t enough. A payment is settled or it isn&apos;t. A trade is
+            counted once. Next, I want to go deeper into event-driven systems and AI features that know their limits.
           </p>
         </div>
       </section>
 
-      <CrashDemo />
+      <section id="skills" className="tint" aria-labelledby="skills-title">
+        <div className="wrap section">
+          <h2 id="skills-title">Technical expertise</h2>
+          <p className="intro">Choose a skill to see where I used it.</p>
+          <Skills />
+        </div>
+      </section>
 
-      <section id="work" className="wrap section" aria-labelledby="work-title">
-        <h2 id="work-title">Selected work</h2>
+      <section id="experience" className="wrap section" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol className="jobs">
+          {JOBS.map((job) => (
+            <li key={job.title}>
+              <div className="job-side">
+                <p className="job-company">{job.company}</p>
+                <p className="muted">
+                  {job.from} to {job.to === "Present" ? "present" : job.to}
+                </p>
+              </div>
+              <div>
+                <h3>{job.title}</h3>
+                <p className="job-summary">{job.summary}</p>
+                <ul>
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <p className="muted small">{job.tech.join(", ")}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        <article className="feature">
-          <div className="feature-text">
-            <h3>
-              <Link href="/work/tickvane/">TickVane</Link>
-            </h3>
-            <p className="lead">
-              A market data platform that turns a live stream of stock trades into price candles, and pushes them to a
-              dashboard. Kill it halfway through a candle and the numbers still come out right.
-            </p>
-            <p className="tech">C#, .NET 10, Kafka, TimescaleDB, SignalR, React, TypeScript, Docker</p>
-            <p>
+      <section id="projects" className="tint" aria-labelledby="projects-title">
+        <div className="wrap section">
+          <h2 id="projects-title">Projects you can try</h2>
+          <p className="intro">These demos run in your browser. Press the buttons and try to break them.</p>
+
+          <article className="project">
+            <header>
+              <div>
+                <h3>TickVane</h3>
+                <p>
+                  Real-time market data. It turns a stream of stock trades into price candles, and gets the same answer even
+                  if it crashes halfway.
+                </p>
+              </div>
               <Link className="more" href="/work/tickvane/">
-                Read the TickVane case study
+                TickVane case study
               </Link>
-            </p>
-          </div>
-          <PipelineDiagram />
-        </article>
+            </header>
+            <CrashDemo />
+            <p className="muted small project-tech">C#, .NET 10, Kafka, TimescaleDB, SignalR, React, TypeScript, Docker</p>
+          </article>
 
-        <article className="feature feature-flip">
-          <div className="feature-text">
-            <h3>
-              <Link href="/work/manakamana-vet-center/">Manakamana Vet Center</Link>
-            </h3>
-            <p className="lead">
-              An online store for a veterinary and farm supplier in Nepal, with a wholesale portal, two local payment
-              gateways and a shop assistant that speaks English and Nepali.
+          <article className="project">
+            <header>
+              <div>
+                <h3>LoadPulse</h3>
+                <p>
+                  Live freight tracking. It answers &ldquo;Where is my truck?&rdquo; even when the truck loses signal, sends
+                  old data late, or reports a place it can&apos;t be.
+                </p>
+              </div>
+              <Link className="more" href="/work/loadpulse/">
+                LoadPulse case study
+              </Link>
+            </header>
+            <FleetDemo />
+            <p className="muted small project-tech">
+              PHP, Laravel, MySQL, Redis, React, TypeScript, Docker. The demo simulates LoadPulse&apos;s behavior with sped-up
+              time.
             </p>
-            <p className="tech">Next.js, TypeScript, Cloudflare Workers, D1, Drizzle ORM, Bootstrap 5</p>
-            <p>
+          </article>
+
+          <article className="project">
+            <header>
+              <div>
+                <h3>Manakamana Vet Center</h3>
+                <p>
+                  A live online store for a veterinary and farm supplier in Nepal, with a wholesale portal, two local payment
+                  gateways and a shop assistant in English and Nepali.
+                </p>
+              </div>
               <Link className="more" href="/work/manakamana-vet-center/">
-                Read the Manakamana case study
+                Manakamana case study
               </Link>
-            </p>
-          </div>
-          <Link className="shot" href="/work/manakamana-vet-center/" tabIndex={-1} aria-hidden="true">
-            <img src="/manakamana-home.webp" alt="" width={1440} height={900} loading="lazy" decoding="async" />
-          </Link>
-        </article>
+            </header>
+            <a className="shot" href={LINKS.manakamana}>
+              <img
+                src="/manakamana-home.webp"
+                alt="Visit the Manakamana Vet Center store. Its home page shows a cow and the words: Everything your farm and animals need, under one trusted roof."
+                width={1440}
+                height={900}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <p className="muted small project-tech">Next.js, TypeScript, Cloudflare Workers, D1, Drizzle ORM, Bootstrap 5</p>
+          </article>
 
-        <div id="earlier" className="earlier">
-          <h3>Earlier, at university</h3>
-          <dl>
+          <h3 id="more-projects" className="more-title">
+            More projects
+          </h3>
+          <div className="project-grid">
+            <article className="project">
+              <header>
+                <div>
+                  <h4>FarMarT Sales Management</h4>
+                  <p>
+                    An invoicing system built by two people at university. Its linked list keeps itself in order as invoices
+                    are added.
+                  </p>
+                </div>
+              </header>
+              <InvoiceDemo />
+              <p className="muted small project-tech">Java, MySQL, JDBC. 2023. Sample data.</p>
+            </article>
+            <article className="project">
+              <header>
+                <div>
+                  <h4>Java calculator</h4>
+                  <p>A desktop calculator written with Java Swing. This is a web copy with the same keys.</p>
+                </div>
+                <a className="more" href={LINKS.calculatorRepo}>
+                  Calculator code
+                </a>
+              </header>
+              <CalculatorDemo />
+              <p className="muted small project-tech">Java, Swing. 2024.</p>
+            </article>
+            <article className="project">
+              <header>
+                <div>
+                  <h4>Farmart Grocery Store</h4>
+                  <p>
+                    A team capstone with sign-in, product search and a cart. My commits cover the cart page and its
+                    navigation.
+                  </p>
+                </div>
+                <a className="more" href={LINKS.farmartRepo}>
+                  Farmart code
+                </a>
+              </header>
+              <img
+                className="project-image"
+                src="/farmart-login.webp"
+                alt="The Farmart sign-in form over a photo of green crop rows at sunset."
+                width={1200}
+                height={833}
+                loading="lazy"
+                decoding="async"
+              />
+              <p className="muted small project-tech">C#, ASP.NET MVC, SQL Server, NUnit. 2024.</p>
+            </article>
+            <article className="project">
+              <header>
+                <div>
+                  <h4>Also on GitHub</h4>
+                  <p>Smaller things that show how I got here.</p>
+                </div>
+              </header>
+              <ul className="repo-list">
+                <li>
+                  <a href={SITE.source}>This website</a>
+                  <span>Next.js and TypeScript, with tests for every demo above. It replaced my first React portfolio.</span>
+                </li>
+                <li>
+                  <a href={LINKS.actionsRepo}>GitHub Actions lab</a>
+                  <span>A course exercise on continuous integration for a C# console app.</span>
+                </li>
+                <li>
+                  <a href={LINKS.tickvaneRepo}>TickVane source</a>
+                  <span>Services, dashboard, infrastructure code, decision records and runbooks.</span>
+                </li>
+              </ul>
+              <p className="project-tech">
+                <a className="more" href={SITE.github}>
+                  See my GitHub profile
+                </a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" className="wrap section split" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div className="body">
+          <h3>University of Nebraska-Lincoln</h3>
+          <p className="degree">B.S. in Computer Science, minor in Mathematics. May 2026.</p>
+          <dl className="details">
             <div>
-              <dt>FarMarT Sales Management</dt>
+              <dt>Results</dt>
+              <dd>GPA 3.8, graduated with Distinction, Dean&apos;s List</dd>
+            </div>
+            <div>
+              <dt>Scholarships</dt>
+              <dd>Global Laureate Scholar, Sylvia &amp; Hans Jeans Scholar, Joel Stebbins Scholar</dd>
+            </div>
+            <div>
+              <dt>Coursework</dt>
               <dd>
-                An invoicing system in Java and MySQL, built by two people. It has its own sorted linked list and talks
-                to the database through JDBC. 2023.
+                Data structures and algorithms, numerical analysis, deep learning, computer systems, programming languages,
+                data modeling, testing and verification
               </dd>
             </div>
             <div>
-              <dt>
-                <a href={LINKS.farmartRepo}>Farmart Grocery Store</a>
-              </dt>
+              <dt>Activities</dt>
               <dd>
-                A team capstone in C# and ASP.NET MVC with sign-in, search and a cart. My commits cover the cart page
-                and its navigation. 2024.
+                Pi Mu Epsilon, the national mathematics honor society. Treasurer of the UNL Coding Club, 2022 to 2026.
               </dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <section id="experience" className="panel" aria-labelledby="experience-title">
-        <div className="wrap section">
-          <h2 id="experience-title">From intern to engineer in 21 months</h2>
-          <ol className="jobs">
-            {JOBS.map((job) => (
-              <li key={job.title}>
-                <p className="job-dates">
-                  {job.from} to {job.to === "Present" ? "now" : job.to}
-                </p>
-                <div>
-                  <h3>
-                    {job.title}
-                    <span>{job.company}</span>
-                  </h3>
-                  <p className="lead">{job.summary}</p>
-                  <ul>
-                    {job.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  <p className="tech">{job.tech.join(", ")}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="skills" className="wrap section" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills, and where I used them</h2>
-        <p className="intro">Pick one to see what I did with it.</p>
-        <Skills />
-      </section>
-
-      <section id="approach" className="gold" aria-labelledby="approach-title">
+      <section id="approach" className="tint" aria-labelledby="approach-title">
         <div className="wrap section">
           <h2 id="approach-title">How I work</h2>
           <div className="principles">
             <article>
-              <h3>Write down the crash points</h3>
+              <h3>Plan for the crash</h3>
               <p>
-                Before trusting a pipeline, I list every place it can die and what happens next. TickVane has that table
-                in its docs, and a test that crashes it partway and compares the output.
+                I list every place a system can fail and what happens next. TickVane has that table in its docs, and a test
+                that crashes it partway.
               </p>
             </article>
             <article>
-              <h3>The browser asks, the server decides</h3>
+              <h3>Let the server decide</h3>
               <p>
-                In the Manakamana store, the cart cookie says what you want. The database says what it costs, and the
-                payment gateway says whether you paid.
+                In the Manakamana store, the browser says what you want. The database says what it costs, and the payment
+                gateway says whether you paid.
               </p>
             </article>
             <article>
               <h3>Leave out what you can</h3>
               <p>
-                TickVane&apos;s gateway skips the usual Redis layer because Kafka already does the job. The store runs on
-                one database. Fewer parts means fewer failures.
+                LoadPulse polls every two seconds because that was enough. The live-connection version is written down for
+                when it isn&apos;t.
               </p>
             </article>
             <article>
-              <h3>Record why, not just what</h3>
+              <h3>Write down why</h3>
               <p>
-                Code shows the decision but not the options I rejected. I keep short decision records, so the next person
-                can disagree with the reasoning and not guess at it.
+                Code shows a decision but not the options I rejected. Short decision records let the next person disagree
+                with the reasoning.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="about" className="wrap section about" aria-labelledby="about-title">
-        <img
-          src="/portrait-960.webp"
-          srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w"
-          sizes="(min-width: 900px) 38vw, 92vw"
-          alt="Sandesh Subedi outdoors in autumn light, wearing glasses and a grey checked blazer."
-          width={960}
-          height={1200}
-          loading="lazy"
-          decoding="async"
-        />
-        <div>
-          <h2 id="about-title">The math is still in there</h2>
+      <section id="beyond" className="wrap section split" aria-labelledby="beyond-title">
+        <h2 id="beyond-title">Beyond code</h2>
+        <div className="body">
           <p className="lead">
-            I studied computer science with a minor in mathematics. What stayed with me from the math is a habit: say
-            exactly what must be true, then check that it is.
+            I&apos;m a member of Initialize, a STEM outreach club, where I build apps with the DevTeam and mentor K-12
+            students.
           </p>
-          <p>
-            That habit is why I like problems where being roughly right isn&apos;t enough. A payment is settled or it
-            isn&apos;t. A trade is counted once. The interesting part is keeping that true while networks drop, processes
-            die and people click twice.
-          </p>
-          <p>
-            My first job in software was showing ranchers what was happening at their cattle&apos;s water sources. Since then I&apos;ve
-            built scheduling tools, dashboards and a store. Next I want to go deeper into event-driven systems, and into
-            AI features that know their limits.
-          </p>
-
-          <h3>Education</h3>
-          <dl className="facts">
-            <div>
-              <dt>University of Nebraska-Lincoln, May 2026</dt>
-              <dd>B.S. in Computer Science, minor in Mathematics. GPA 3.8, graduated with Distinction.</dd>
-            </div>
-            <div>
-              <dt>Coursework I still use</dt>
-              <dd>
-                Data structures and algorithms, numerical analysis, deep learning, computer systems, programming
-                languages, data modeling, testing and verification.
-              </dd>
-            </div>
-            <div>
-              <dt>Honors</dt>
-              <dd>
-                Dean&apos;s List, Global Laureate Scholar, Sylvia &amp; Hans Jeans Scholar, Joel Stebbins Scholar, and
-                Pi Mu Epsilon, the national mathematics honor society.
-              </dd>
-            </div>
-          </dl>
-
-          <h3>Beyond code</h3>
-          <dl className="facts">
-            <div>
-              <dt>Teaching what I know</dt>
-              <dd>
-                With Initialize, a STEM outreach club, I build apps with the DevTeam and mentor K-12 students. I was also
-                treasurer of the UNL Coding Club for almost four years.
-              </dd>
-            </div>
-            <div>
-              <dt>Languages without compilers</dt>
-              <dd>English, Hindi and Nepali.</dd>
-            </div>
-          </dl>
+          <p>I speak English, Hindi and Nepali. The Manakamana store and its assistant work in two of them.</p>
         </div>
       </section>
 
-      <section id="contact" className="panel" aria-labelledby="contact-title">
+      <section id="contact" className="tint" aria-labelledby="contact-title">
         <div className="wrap section contact">
           <div>
-            <h2 id="contact-title">Have a hard problem? Tell me about it.</h2>
-            <p className="lead">I&apos;m happy to hear about engineering roles, collaborations, or a bug in the demo above.</p>
-            <p className="contact-links">
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              <a href={SITE.linkedin}>LinkedIn</a>
-              <a href={SITE.github}>GitHub</a>
-            </p>
+            <h2 id="contact-title">Let&apos;s talk</h2>
+            <p className="intro">I&apos;m happy to hear about engineering roles, collaborations or interesting problems.</p>
+            <ul className="contact-links">
+              <li>
+                <a href={`mailto:${SITE.email}`}>
+                  <Icon name="mail" /> {SITE.email}
+                </a>
+              </li>
+              <li>
+                <a href={SITE.linkedin}>
+                  <Icon name="linkedin" /> LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={SITE.github}>
+                  <Icon name="github" /> GitHub
+                </a>
+              </li>
+            </ul>
           </div>
           <ContactForm />
         </div>

@@ -86,13 +86,15 @@ function draw(canvas: HTMLCanvasElement, sim: Sim): void {
   const color = (name: string) => css.getPropertyValue(name).trim();
   const live = color("--live");
   const ink = color("--ink");
+  const rise = color("--accent");
+  const fall = color("--muted");
   const muted = color("--muted");
   const line = color("--line");
   const alarm = color("--alarm");
 
   const windowWidth = Math.max(76, Math.min(128, width / 11));
   const scale = windowWidth / WINDOW;
-  const nowX = width * (width < 700 ? 0.8 : 0.86);
+  const nowX = width * (width < 700 ? 0.82 : 0.9);
   const x = (time: number) => nowX + (time - sim.now) * scale;
   const oldest = sim.now - nowX / scale - WINDOW;
 
@@ -161,14 +163,14 @@ function draw(canvas: HTMLCanvasElement, sim: Sim): void {
     const rose = candle.close >= candle.open;
     const yTop = y(Math.max(candle.open, candle.close));
     const yBottom = y(Math.min(candle.open, candle.close));
-    ctx.fillStyle = ink;
+    ctx.fillStyle = rose ? rise : fall;
     ctx.fillRect(cx - 1, y(candle.high), 2, yTop - y(candle.high));
     ctx.fillRect(cx - 1, yBottom, 2, y(candle.low) - yBottom);
     const h = Math.max(yBottom - yTop, 3);
     if (rose) {
       ctx.fillRect(cx - body / 2, yTop, body, h);
     } else {
-      ctx.strokeStyle = ink;
+      ctx.strokeStyle = fall;
       ctx.lineWidth = 2;
       ctx.strokeRect(cx - body / 2 + 1, yTop + 1, body - 2, Math.max(h - 2, 1));
     }
@@ -320,10 +322,9 @@ export function CrashDemo() {
   const busy = phase === "down" || phase === "replaying";
 
   return (
-    <section className="demo" aria-labelledby="demo-title" data-phase={phase}>
-      <div className="demo-bar wrap">
+    <div className="demo" role="group" aria-label="TickVane demo" data-phase={phase}>
+      <div className="demo-bar">
         <div>
-          <h2 id="demo-title">Trades becoming candles, live</h2>
           <p className="demo-status" aria-live="polite">
             {message(readout)}
           </p>
@@ -342,7 +343,7 @@ export function CrashDemo() {
         role="img"
         aria-label="A scrolling chart. Individual trades appear as dots on the right, and each four-second window turns into a candle once it closes."
       />
-      <div className="demo-foot wrap">
+      <div className="demo-foot">
         <dl className="demo-figures">
           <div>
             <dt>Trades in the log</dt>
@@ -357,11 +358,11 @@ export function CrashDemo() {
             <dd>{readout ? `${n(readout.matching)} of ${n(readout.total)}` : "–"}</dd>
           </div>
         </dl>
-        <p className="fine">
-          This runs a TypeScript port of the aggregation core of <a href="/work/tickvane/">TickVane</a>. Prices are
-          synthetic, and a window lasts four seconds instead of a minute.
+        <p className="muted small">
+          This is TickVane&apos;s aggregation core, ported to TypeScript. Prices are synthetic, and a window lasts four
+          seconds instead of a minute.
         </p>
       </div>
-    </section>
+    </div>
   );
 }

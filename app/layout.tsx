@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Footer, Header } from "@/components/Chrome";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const mona = localFont({
-  src: "../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2",
-  variable: "--font-mona",
-  weight: "200 900",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -27,21 +27,21 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title,
     description: SITE.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sandesh Subedi. I build software that stays correct when things break." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sandesh Subedi, full-stack product engineer." }],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a2a30",
-  colorScheme: "dark light",
+  themeColor: "#ffffff",
+  colorScheme: "light dark",
 };
 
-const applyTheme = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+const applyTheme = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={mona.variable} data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
       </head>

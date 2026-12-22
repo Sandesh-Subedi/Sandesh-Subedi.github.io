@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CrashPoints } from "@/components/CrashPoints";
-import { PipelineDiagram } from "@/components/PipelineDiagram";
+import { CrashDemo } from "@/components/CrashDemo";
+import { Flow } from "@/components/Flow";
 import { LINKS } from "@/lib/site";
 
 const description =
@@ -13,6 +14,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work/tickvane/" },
   openGraph: { title: "TickVane case study", description, url: "/work/tickvane/", type: "article", images: ["/og.png"], siteName: "Sandesh Subedi" },
 };
+
+const PATH = [
+  ["Ingestion", "Reads trades from the exchange feed and checks them"],
+  ["Kafka", "Keeps trades in order, so they can be read again"],
+  ["Aggregation", "Builds one-minute candles in memory"],
+  ["TimescaleDB", "Stores candles and a checkpoint together"],
+  ["Gateway", "Sends candles to each signed-in browser"],
+] as const;
 
 export default function TickVane() {
   return (
@@ -42,104 +51,111 @@ export default function TickVane() {
         </dl>
       </header>
 
-      <section className="wrap prose">
+      <section className="wrap section split">
         <h2>The problem</h2>
-        <p>
-          A price chart looks simple: one candle per minute, showing the open, high, low and close. Behind it is a stream
-          of trades that arrive out of order, sometimes late, and never stop.
-        </p>
-        <p>
-          Building candles in memory is fast. But memory disappears when a process dies, and processes die all the time:
-          deploys, crashes, machines being replaced. Restart carelessly and you either skip trades or count some twice.
-          Both give a chart that looks fine and is wrong.
-        </p>
-        <p>That is the part I wanted to get right.</p>
-      </section>
-
-      <section className="panel">
-        <div className="wrap section">
-          <h2>The path of one trade</h2>
-          <PipelineDiagram />
-          <p className="intro">
-            Each service scales and deploys on its own. Trades are keyed by stock symbol, so all trades for one symbol go
-            to one consumer, in order. That consumer needs no locks.
+        <div className="body">
+          <p className="lead">A wrong chart looks exactly like a right one.</p>
+          <p>
+            A price chart shows one candle per minute, with the open, high, low and close. Behind it is a stream of trades
+            that arrive out of order, sometimes late, and never stop.
+          </p>
+          <p>
+            Building candles in memory is fast, but memory disappears when a process dies. Restart carelessly and you either
+            skip trades or count some twice. Both give a chart that looks fine and is wrong.
           </p>
         </div>
       </section>
 
-      <section className="wrap section">
-        <h2>Where it can crash</h2>
-        <p className="intro">
-          Every 250 ms, the aggregation service runs four steps in a fixed order. The order is what makes a crash safe.
-          Pick a moment to kill it.
-        </p>
-        <CrashPoints />
-        <p className="fine">
-          You can also watch this happen in the <Link href="/">live demo on the home page</Link>.
-        </p>
-      </section>
-
-      <section className="gold">
+      <section className="tint">
         <div className="wrap section">
-          <h2>Decisions I&apos;d defend</h2>
-          <div className="principles">
-            <article>
-              <h3>Trust the trade&apos;s clock, not mine</h3>
-              <p>
-                Windows follow the time a trade happened, not when it arrived. A window waits two extra seconds for
-                stragglers. The cost: anything later is counted and dropped.
-              </p>
-            </article>
-            <article>
-              <h3>Never save half a candle</h3>
-              <p>
-                On shutdown it&apos;s tempting to write what you have. TickVane throws open windows away, because the next
-                process can rebuild them from the log exactly.
-              </p>
-            </article>
-            <article>
-              <h3>No Redis between gateways</h3>
-              <p>
-                SignalR usually scales through a Redis backplane. Here each gateway reads Kafka itself and serves its own
-                connections. That&apos;s one less system that can fail.
-              </p>
-            </article>
-            <article>
-              <h3>Slow the firehose for people</h3>
-              <p>
-                A busy stock can trade thousands of times a second. Browsers get the latest price at most four times a
-                second, which is as much as anyone can read.
-              </p>
-            </article>
+          <h2>Try to break it</h2>
+          <p className="intro">
+            Crash the process and watch it recover. The last number compares it with a second run that never crashes.
+          </p>
+          <div className="project">
+            <CrashDemo />
           </div>
         </div>
       </section>
 
-      <section className="wrap prose">
-        <h2>Proving it</h2>
-        <p>
-          The most important test feeds 1,500 slightly out-of-order trades to two runs. One is left alone. The other is
-          killed at trade 737 and restarted as a new process. The test passes only if every candle is identical.
-        </p>
-        <p>
-          Other tests cover rebalancing between consumers, malformed messages, late trades and gateway security. The
-          database tests run against a real TimescaleDB in a container. GitHub Actions runs all of it on every change,
-          along with dependency and security scans.
-        </p>
-        <p>
-          Users sign in through OpenID Connect, the gateway validates their JWTs, and each user has their own rate limit.
-        </p>
-        <h2>Where it stands</h2>
-        <p>
-          The platform runs locally with one command and has deployment setups for a single free server and for AWS. It
-          isn&apos;t a commercial product: showing real-time exchange prices to the public needs redistribution licenses.
-          Out of the box it uses synthetic prices, and it can switch to a live Alpaca feed with a personal key.
+      <section className="wrap section">
+        <h2>The path of one trade</h2>
+        <Flow label="How a trade travels through TickVane" steps={PATH} />
+        <p className="intro">
+          Each service scales and deploys on its own. Trades are keyed by stock symbol, so all trades for one symbol go to
+          one consumer, in order. That consumer needs no locks.
         </p>
       </section>
+
+      <section className="tint">
+        <div className="wrap section">
+          <h2>Where it can crash</h2>
+          <p className="intro">
+            Every 250 ms, the aggregation service runs four steps in a fixed order. The order is what makes a crash safe.
+            Pick a moment to kill it.
+          </p>
+          <CrashPoints />
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <h2>Key decisions</h2>
+        <div className="principles">
+          <article>
+            <h3>Trust the trade&apos;s clock</h3>
+            <p>
+              Windows follow the time a trade happened, not when it arrived. A window waits two extra seconds for stragglers.
+              The cost: anything later is counted and dropped.
+            </p>
+          </article>
+          <article>
+            <h3>Never save half a candle</h3>
+            <p>
+              On shutdown it&apos;s tempting to write what you have. TickVane throws open windows away, because the next
+              process can rebuild them from the log.
+            </p>
+          </article>
+          <article>
+            <h3>No Redis between gateways</h3>
+            <p>
+              SignalR usually scales through a Redis backplane. Here each gateway reads Kafka itself and serves its own
+              connections. That&apos;s one less system that can fail.
+            </p>
+          </article>
+          <article>
+            <h3>Slow the stream for people</h3>
+            <p>
+              A busy stock can trade thousands of times a second. Browsers get the latest price at most four times a second,
+              which is as much as anyone can read.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="tint">
+        <div className="wrap section split">
+          <h2>Testing and status</h2>
+          <div className="body">
+            <p>
+              The most important test feeds 1,500 slightly out-of-order trades to two runs. One is left alone. The other is
+              killed partway and restarted as a new process. The test passes only if every candle is identical.
+            </p>
+            <p>
+              The database tests run against a real TimescaleDB in a container. GitHub Actions runs everything on each change,
+              along with dependency and security scans. Users sign in through OpenID Connect, and each has their own rate
+              limit.
+            </p>
+            <p>
+              The platform runs locally with one command, and has deployment setups for a single free server and for AWS. It
+              isn&apos;t a commercial product: showing real-time exchange prices to the public needs redistribution licenses.
+            </p>
+          </div>
+        </div>
+      </section>
       <nav className="wrap next" aria-label="Next case study">
-        <Link href="/work/manakamana-vet-center/">
+        <Link href="/work/loadpulse/">
           <span>Next case study</span>
-          Manakamana Vet Center
+          LoadPulse
         </Link>
       </nav>
     </article>
