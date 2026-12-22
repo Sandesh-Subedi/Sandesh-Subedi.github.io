@@ -9,7 +9,7 @@ const n = (value: number) => value.toLocaleString("en-US");
 function trace(heading: HTMLElement, panel: DOMRect): { dots: Dot[]; gap: number } {
   const style = getComputedStyle(heading);
   const size = parseFloat(style.fontSize);
-  const gap = Math.max(2.4, size / 36);
+  const gap = Math.max(2.1, size / 36);
   const canvas = document.createElement("canvas");
   canvas.width = Math.ceil(panel.width);
   canvas.height = Math.ceil(panel.height);
